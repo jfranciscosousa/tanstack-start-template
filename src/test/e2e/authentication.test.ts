@@ -45,6 +45,7 @@ test("drives profile tabs from URL state", async ({ page }) => {
   await createUserAndLogin(page, "/profile?tab=sessions");
 
   await page.waitForURL("/profile?tab=sessions");
+
   await expect(page.getByRole("tab", { name: /sessions/i })).toHaveAttribute(
     "aria-selected",
     "true"
@@ -53,6 +54,7 @@ test("drives profile tabs from URL state", async ({ page }) => {
   await page.getByRole("tab", { name: "Profile" }).click();
   await page.waitForURL("/profile?tab=profile");
   await page.reload();
+
   await expect(page.getByRole("tab", { name: "Profile" })).toHaveAttribute(
     "aria-selected",
     "true"

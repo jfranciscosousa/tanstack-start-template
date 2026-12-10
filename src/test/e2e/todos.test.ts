@@ -13,6 +13,7 @@ async function createNote(page: Page) {
 
   await page.getByPlaceholder("What needs to be done?").fill(note);
   await page.getByText("Add task", { exact: true }).click();
+
   await expect(page.getByText(note, { exact: true })).toBeVisible();
 
   return note;

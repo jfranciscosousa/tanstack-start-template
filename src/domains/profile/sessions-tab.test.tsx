@@ -96,6 +96,7 @@ describe("sessionsTab", () => {
     await waitFor(() => {
       expect(mockRevokeFn).toHaveBeenCalledWith({ data: "session-2" });
     });
+
     expect(mockInvalidate).toHaveBeenCalledWith();
     expect(toast).toHaveBeenCalledWith("Session revoked successfully!");
   });

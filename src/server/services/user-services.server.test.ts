@@ -29,6 +29,7 @@ describe("user services", () => {
       });
 
       if (!updated) throw new Error("updated should exist");
+
       expect(updated.theme).toBe("dark");
     });
   });

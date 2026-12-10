@@ -23,6 +23,7 @@ describe("user schemas", () => {
     });
 
     if (result.success) expect.fail("Expected validation to fail");
+
     expect(result.error.issues).toStrictEqual(
       expect.arrayContaining([
         expect.objectContaining({
@@ -51,6 +52,7 @@ describe("user schemas", () => {
     });
 
     if (result.success) expect.fail("Expected validation to fail");
+
     expect(result.error.issues).toStrictEqual(
       expect.arrayContaining([
         expect.objectContaining({

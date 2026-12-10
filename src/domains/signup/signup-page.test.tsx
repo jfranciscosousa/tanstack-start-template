@@ -101,6 +101,7 @@ describe("signupPage", () => {
     await waitFor(() => {
       expect(screen.getByRole("alert")).toBeInTheDocument();
     });
+
     expect(mockSignUp).not.toHaveBeenCalled();
   });
 
@@ -132,6 +133,7 @@ describe("signupPage", () => {
         "An account with this email already exists. Sign in instead."
       );
     });
+
     expect(
       screen.getByRole("link", { name: "Sign in instead." })
     ).toHaveAttribute("href", "/login");

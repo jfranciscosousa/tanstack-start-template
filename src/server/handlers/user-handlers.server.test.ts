@@ -159,6 +159,7 @@ describe("user handlers", () => {
             passwordConfirmation: "",
           },
         });
+
         expect.fail("Expected error to be thrown");
       } catch (error) {
         expect((error as AppError).code).toBe("NOT_FOUND");

@@ -84,6 +84,7 @@ describe("todo service", () => {
       });
 
       if (!fromDb) throw new Error("fromDb should exist");
+
       expect(fromDb.content).toBe(content);
       expect(fromDb.userId).toBe(testUser.id);
     });
