@@ -26,6 +26,7 @@ function run(script: string, folder: string, env: Record<string, string> = {}) {
     timeout: 10000,
   });
 }
+
 describe("native Bun scripts", () => {
   afterEach(() => {
     for (const folder of folders.splice(0)) {
@@ -52,6 +53,7 @@ describe("native Bun scripts", () => {
     }
     writeFileSync(join(folder, "keep.txt"), "keep");
     run(join(root, "scripts/clean.ts"), folder);
+
     expect(
       artifacts.filter(artifact => existsSync(join(folder, artifact)))
     ).toStrictEqual([]);
@@ -74,6 +76,7 @@ describe("native Bun scripts", () => {
       if (!env.NITRO_PORT) delete (env as Partial<typeof env>).NITRO_PORT;
       // Do not inherit a host-specific Nitro port in the subprocess fixture.
       const output = run(join(root, "scripts/start.ts"), folder, env);
+
       expect(output).toContain(`port=${expected}`);
     }
   );
@@ -88,7 +91,9 @@ describe("native Bun scripts", () => {
       [join(root, "scripts/run.ts"), script, ...args],
       { encoding: "utf8" }
     );
+
     expect(JSON.parse(output)).toStrictEqual(args);
+
     writeFileSync(
       script,
       'import { $ } from "bun"; await $`bun -e "process.exit(37)"`;'
@@ -138,7 +143,9 @@ describe("native Bun scripts", () => {
         }
       );
       const codes = { answer: 0, interrupt: 130, eof: 1 };
+
       expect(result.code).toBe(codes[mode as keyof typeof codes]);
+
       if (mode === "answer") expect(result.output).toContain("answer=yes");
     }
   );

@@ -9,7 +9,7 @@ jobs:
 
     services:
       postgres:
-        image: postgres:18.7-alpine
+        image: postgres:19.0-alpine
         env:
           POSTGRES_DB: test
           POSTGRES_PASSWORD: postgres
@@ -31,7 +31,7 @@ jobs:
       - uses: marocchino/tool-versions-action@4219f2e6bfdb4cce482b78f71ad9663e64f4d247 # v2
         id: versions
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: ${{ steps.versions.outputs.nodejs }}
 

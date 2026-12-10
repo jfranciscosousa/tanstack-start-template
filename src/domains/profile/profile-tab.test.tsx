@@ -72,6 +72,7 @@ describe("profileTab", () => {
         },
       });
     });
+
     expect(mockInvalidate).toHaveBeenCalledWith();
     expect(toast).toHaveBeenCalledWith("Profile updated successfully!");
   });
@@ -143,6 +144,7 @@ describe("profileTab", () => {
     await waitFor(() => {
       expect(screen.getByText("Passwords must match")).toBeInTheDocument();
     });
+
     expect(mockUpdateFn).not.toHaveBeenCalled();
   });
 

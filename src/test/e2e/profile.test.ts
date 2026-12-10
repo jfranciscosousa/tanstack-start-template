@@ -113,6 +113,7 @@ test("does not update profile if password confirmation does not match", async ({
   }
 
   assertUserSame(updatedUser, user);
+
   // Check that the old password is still valid
   expect(
     await auth.api.signInEmail({

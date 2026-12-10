@@ -63,6 +63,7 @@ describe("loginPage", () => {
         password: "secret123",
       });
     });
+
     expect(mockNavigate).toHaveBeenCalledWith({ to: "/" });
   });
 
@@ -106,6 +107,7 @@ describe("loginPage", () => {
     await waitFor(() => {
       expect(screen.getByRole("alert")).toBeInTheDocument();
     });
+
     expect(screen.getByText("Invalid credentials")).toBeInTheDocument();
   });
 });

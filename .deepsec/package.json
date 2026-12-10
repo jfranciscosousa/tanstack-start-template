@@ -9,7 +9,7 @@
     "deepsec": "scripts/deepsec-guard.sh"
   },
   "dependencies": {
-    "deepsec": "2.3.13"
+    "deepsec": "2.3.16"
   },
-  "packageManager": "pnpm@12.21.0"
+  "packageManager": "pnpm@12.28.0"
 }

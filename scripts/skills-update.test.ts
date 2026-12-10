@@ -56,11 +56,13 @@ describe("skills:update", () => {
       ["better-auth/skills", "password"],
       ["https://evlog.dev", "logs"],
     ]);
+
     for (const [command] of mocks.run.mock.calls) {
       expect(command.join("")).toBe(
         "bunx skills add  --skill  --agent universal --yes"
       );
     }
+
     expect(mocks.writeFile.mock.calls).toStrictEqual([
       [".agents/skills/auth/SKILL.md", "Use bunx tool"],
       [".agents/skills/security/SKILL.MD", "Use bunx security-tool"],
@@ -73,6 +75,7 @@ describe("skills:update", () => {
 
   it("signals potential renames and normalizes files after a failed update", async () => {
     mocks.run.mockRejectedValueOnce(new Error("Skill not found"));
+
     await expect(import("./skills-update.ts")).rejects.toThrow(
       'Could not update "auth" from better-auth/skills. Check upstream for a renamed or removed skill.'
     );
