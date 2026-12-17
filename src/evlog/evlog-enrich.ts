@@ -20,13 +20,7 @@ export default definePlugin(nitroApp => {
   const identifyUser = createAuthIdentifier(auth);
 
   nitroApp.hooks.hook("request", async event => {
-    await identifyUser({
-      path: new URL(event.req.url, "http://localhost").pathname,
-      headers: Object.fromEntries(event.req.headers),
-      context: event.req.context as {
-        log?: Parameters<typeof identifyUser>[0]["context"]["log"];
-      },
-    });
+    await identifyUser(event);
   });
 
   function enrich(ctx: EnrichContext, path: string | undefined) {
@@ -47,13 +41,7 @@ export default definePlugin(nitroApp => {
     }
 
     const path = new URL(event.req.url, "http://localhost").pathname;
-    await identifyUser({
-      path,
-      headers: Object.fromEntries(event.req.headers),
-      context: event.req.context as {
-        log?: Parameters<typeof identifyUser>[0]["context"]["log"];
-      },
-    });
+    await identifyUser(event);
 
     const fields: Record<string, unknown> = {};
     enrich(
