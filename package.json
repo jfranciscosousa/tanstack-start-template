@@ -95,6 +95,9 @@
       "bun run oxfmt --no-error-on-unmatched-pattern"
     ]
   },
+  "engines": {
+    "node": "26.x"
+  },
   "trustedDependencies": [
     "@parcel/watcher",
     "core-js-pure",

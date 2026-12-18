@@ -3,7 +3,8 @@
 ## Runtimes and build
 
 - Bun is the runtime and package manager. `.tool-versions`, GitHub Actions, and `vercel.json` track Bun canary. On 2026-12-17, `mise install bun@canary` still returned HTTP 404. Use the [Bun canary release](https://github.com/oven-sh/bun/releases/tag/canary) binary until `mise` selects the correct asset. Put it on `PATH` so the Husky hook can run. Checks used `1.5.0-canary.1+21534cb18`.
-- Node.js is `26.15.1` in `.tool-versions`. CI reads it through `tool-versions-action`. No other file pins Node.js. Node.js 26.15.0 and earlier have [CVE-2026-143945](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability). Check the Vercel project's Node.js setting separately: `vercel.json` does not set it.
+- Node.js is `26.15.1` in `.tool-versions`. CI reads it through `tool-versions-action`. Node.js 26.15.0 and earlier have [CVE-2026-143945](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability).
+- Vercel selects Node.js `26.x` from `package.json` (`engines.node`). Recorded 2026-12-18.
 - Match the CI PostgreSQL image tag to the version in `.tool-versions`. The local Vercel build selects `nodejs26.x`. Check the build output when changing the Node major version. The local build does not verify hosted settings or behavior.
 - The [previous maintenance PR #25](https://github.com/jfranciscosousa/tanstack-start-template/pull/25) created a successful Vercel preview deployment. Check preview settings before publishing a review branch. `vercel.json` uses `bun run build`, not the `build:prod` script that runs migrations.
 
