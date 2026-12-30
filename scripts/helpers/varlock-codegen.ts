@@ -1,6 +1,6 @@
-import { $ } from "bun";
+import { $ } from "./shell.ts";
 
 export async function codegenEnvTypes() {
-  await $`bun run varlock codegen`;
+  await $`pnpm exec varlock codegen`;
   console.log("✅ Env types generated (env.d.ts)");
 }

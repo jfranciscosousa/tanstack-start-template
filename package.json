@@ -5,28 +5,28 @@
   "sideEffects": false,
   "scripts": {
     "prepare": "husky",
-    "dev": "bun scripts/run.ts scripts/dev.ts",
-    "browser:auth": "bun scripts/run.ts scripts/browser-auth.ts",
-    "build": "bun scripts/run.ts scripts/build.ts",
-    "build:prod": "bun run db migrate && bun run build",
-    "start": "bun scripts/run.ts scripts/start.ts",
-    "clean": "bun scripts/run.ts scripts/clean.ts",
-    "lint": "bun scripts/run.ts scripts/lint.ts",
-    "format": "bun scripts/run.ts scripts/format.ts",
-    "ts-check": "bun scripts/run.ts scripts/ts-check.ts",
-    "test": "bun scripts/run.ts scripts/test.ts",
-    "test:vitest": "bun scripts/run.ts scripts/test.vitest.ts",
-    "test:e2e": "bun scripts/run.ts scripts/test.e2e.ts",
-    "test:e2e:setup": "bun scripts/run.ts scripts/test.e2e.setup.ts",
+    "dev": "node scripts/run.ts scripts/dev.ts",
+    "browser:auth": "node scripts/run.ts scripts/browser-auth.ts",
+    "build": "node scripts/run.ts scripts/build.ts",
+    "build:prod": "pnpm run db migrate && pnpm run build",
+    "start": "node scripts/run.ts scripts/start.ts",
+    "clean": "node scripts/run.ts scripts/clean.ts",
+    "lint": "node scripts/run.ts scripts/lint.ts",
+    "format": "node scripts/run.ts scripts/format.ts",
+    "ts-check": "node scripts/run.ts scripts/ts-check.ts",
+    "test": "node scripts/run.ts scripts/test.ts",
+    "test:vitest": "node scripts/run.ts scripts/test.vitest.ts",
+    "test:e2e": "node scripts/run.ts scripts/test.e2e.ts",
+    "test:e2e:setup": "node scripts/run.ts scripts/test.e2e.setup.ts",
     "test:scripts": "vitest run scripts --project happy-dom",
     "test:skills": "vitest run scripts/skills-update.test.ts --project happy-dom",
-    "db": "bun scripts/run.ts scripts/db.ts",
-    "db:reset": "bun scripts/run.ts scripts/db.reset.ts",
-    "ci": "bun scripts/run.ts scripts/ci.ts",
-    "setup": "bun scripts/run.ts scripts/setup.ts",
-    "skills:update": "bun scripts/run.ts scripts/skills-update.ts",
-    "validate-env": "bun scripts/run.ts scripts/validate-env.ts",
-    "worktree": "bun scripts/run.ts scripts/worktree.ts"
+    "db": "node scripts/run.ts scripts/db.ts",
+    "db:reset": "node scripts/run.ts scripts/db.reset.ts",
+    "ci": "node scripts/run.ts scripts/ci.ts",
+    "setup": "node scripts/run.ts scripts/setup.ts",
+    "skills:update": "node scripts/run.ts scripts/skills-update.ts",
+    "validate-env": "node scripts/run.ts scripts/validate-env.ts",
+    "worktree": "node scripts/run.ts scripts/worktree.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -64,7 +64,6 @@
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.15",
-    "@types/bun": "1.4.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
@@ -80,29 +79,25 @@
     "oxlint-plugin-react-doctor": "^0.9.23",
     "playwright": "^1.66.0",
     "tailwindcss": "^4.3.5",
+    "tsrs": "~7.1.0",
     "tw-animate-css": "^1.5.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.4",
     "vitest": "^5.1.2",
-    "vitest-mock-extended": "^6.0.1"
+    "vitest-mock-extended": "^6.0.1",
+    "zx": "8.8.5"
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx}": [
-      "bun run oxfmt --no-error-on-unmatched-pattern",
-      "bun run oxlint --fix"
+      "oxfmt --no-error-on-unmatched-pattern",
+      "oxlint --fix"
     ],
     "*.{json,md,css}": [
-      "bun run oxfmt --no-error-on-unmatched-pattern"
+      "oxfmt --no-error-on-unmatched-pattern"
     ]
   },
   "engines": {
     "node": "26.x"
   },
-  "trustedDependencies": [
-    "@parcel/watcher",
-    "core-js-pure",
-    "esbuild",
-    "msw",
-    "nitro"
-  ]
+  "packageManager": "pnpm@12.31.0"
 }

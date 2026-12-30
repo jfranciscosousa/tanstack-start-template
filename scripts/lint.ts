@@ -1,4 +1,4 @@
-import { $ } from "bun";
+import { $ } from "./helpers/shell.ts";
 
 const DEFAULT_PATHS = [
   "src",
@@ -18,4 +18,4 @@ const paths = hasPath ? [] : DEFAULT_PATHS;
 const allArgs = ["--deny-warnings", ...paths, ...args].filter(Boolean);
 console.log(`> oxlint ${allArgs.join(" ")}`);
 
-await $`bun run oxlint ${allArgs}`;
+await $`pnpm exec oxlint ${allArgs}`;

@@ -55,7 +55,7 @@ const config: PlaywrightTestConfig = {
     trace: "on-first-retry",
   },
   webServer: {
-    command: `PORT=${port} bun run dev`,
+    command: `PORT=${port} pnpm run dev`,
     gracefulShutdown: { signal: "SIGTERM", timeout: 5000 },
     timeout: 120000,
     url: baseURL,

@@ -1,5 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "bun upgrade --canary && bun install --frozen-lockfile",
-  "buildCommand": "bun run build"
+  "buildCommand": "pnpm run build"
 }

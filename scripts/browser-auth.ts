@@ -1,4 +1,4 @@
-#!/usr/bin/env -S bun
+#!/usr/bin/env node
 
 import { spawnSync } from "node:child_process";
 

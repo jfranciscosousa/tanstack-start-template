@@ -2,22 +2,22 @@
 
 ## Runtimes and build
 
-- Bun is the runtime and package manager. `.tool-versions`, GitHub Actions, and `vercel.json` track Bun canary. On 2026-12-17, `mise install bun@canary` still returned HTTP 404. Use the [Bun canary release](https://github.com/oven-sh/bun/releases/tag/canary) binary until `mise` selects the correct asset. Put it on `PATH` so the Husky hook can run. Checks used `1.5.0-canary.1+9749a871a` (2026-12-18).
-- Node.js is `26.15.1` in `.tool-versions`. CI reads it through `tool-versions-action`. Node.js 26.15.0 and earlier have [CVE-2026-143945](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability).
+- Node.js is the runtime and pnpm is the package manager. `mise.toml` pins Node.js `26.15.1`, pnpm `12.31.0`, and PostgreSQL. Node.js runs the TypeScript scripts directly. `zx` runs their shell commands. `tsrs` checks types.
+- To update a version, change `mise.toml`, `packageManager` in `package.json`, and the Node.js version in `.github/workflows/ci.yml` together. Node.js 26.15.0 and earlier have [CVE-2026-143945](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability).
 - Vercel selects Node.js `26.x` from `package.json` (`engines.node`). Recorded 2026-12-18.
-- Match the CI PostgreSQL image tag to the version in `.tool-versions`. The local Vercel build selects `nodejs26.x`. Check the build output when changing the Node major version. The local build does not verify hosted settings or behavior.
-- The [previous maintenance PR #25](https://github.com/jfranciscosousa/tanstack-start-template/pull/25) created a successful Vercel preview deployment. Check preview settings before publishing a review branch. `vercel.json` uses `bun run build`, not the `build:prod` script that runs migrations.
+- Match the CI PostgreSQL image tag to the version in `mise.toml`. The local Vercel build selects `nodejs26.x`. Check the build output when changing the Node major version. The local build does not verify hosted settings or behavior.
+- The [previous maintenance PR #25](https://github.com/jfranciscosousa/tanstack-start-template/pull/25) created a successful Vercel preview deployment. Check preview settings before publishing a review branch. `vercel.json` uses `pnpm run build`, not the `build:prod` script that runs migrations.
 
 ## Version holds
 
 Last checked 2026-12-18:
 
-- Keep `drizzle-orm` and `drizzle-kit` on the same release. The latest 1.0 build is `1.0.0-rc.6`. `bun run db generate` found no schema changes. Move to stable when Drizzle 1.0 ships.
+- Keep `drizzle-orm` and `drizzle-kit` on the same release. The latest 1.0 build is `1.0.0-rc.6`. `pnpm run db generate` found no schema changes. Move to stable when Drizzle 1.0 ships.
 - Nitro is on `3.0.261211-rc`, the newest prerelease. Move to stable when Nitro 3.0 ships.
 
 ## Dependency audits
 
-On 2026-12-18, `bun audit` found 0 advisories before and after the update. `pnpm audit` in `.deepsec` found 26 (22 high, 4 moderate, no critical) before and 25 (22 high, 3 moderate) after. GitHub reported Dependabot alerts disabled (HTTP 403). `.deepsec` is a separate local-only workspace. Its remaining findings are transitive and do not affect the deployed app.
+On 2026-12-18, `bun audit` (the package manager at that time) found 0 advisories before and after the update. `pnpm audit` in `.deepsec` found 26 (22 high, 4 moderate, no critical) before and 25 (22 high, 3 moderate) after. GitHub reported Dependabot alerts disabled (HTTP 403). `.deepsec` is a separate local-only workspace. Its remaining findings are transitive and do not affect the deployed app.
 
 | Remaining Deepsec finding                                                                                                                                                                 | When to recheck                                                                       |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |

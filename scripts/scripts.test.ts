@@ -14,20 +14,24 @@ import { execFileSync, spawn } from "node:child_process";
 const root = resolve(import.meta.dirname, "..");
 const folders: string[] = [];
 function fixture() {
-  const folder = mkdtempSync(join(tmpdir(), "bun-scripts-test-"));
+  const folder = mkdtempSync(join(tmpdir(), "scripts-test-"));
   folders.push(folder);
   return folder;
 }
 function run(script: string, folder: string, env: Record<string, string> = {}) {
-  return execFileSync("bun", [join(root, "scripts/run.ts"), script], {
-    cwd: folder,
-    env: { ...process.env, CI: "true", ...env },
-    encoding: "utf8",
-    timeout: 10000,
-  });
+  return execFileSync(
+    process.execPath,
+    [join(root, "scripts/run.ts"), script],
+    {
+      cwd: folder,
+      env: { ...process.env, CI: "true", ...env },
+      encoding: "utf8",
+      timeout: 10000,
+    }
+  );
 }
 
-describe("native Bun scripts", () => {
+describe("native Node scripts", () => {
   afterEach(() => {
     for (const folder of folders.splice(0)) {
       rmSync(folder, { recursive: true, force: true });
@@ -87,7 +91,7 @@ describe("native Bun scripts", () => {
     writeFileSync(script, "console.log(JSON.stringify(process.argv.slice(2)))");
     const args = ["space value", ";$(echo bad)", "", "line\\nbreak"];
     const output = execFileSync(
-      "bun",
+      process.execPath,
       [join(root, "scripts/run.ts"), script, ...args],
       { encoding: "utf8" }
     );
@@ -96,7 +100,7 @@ describe("native Bun scripts", () => {
 
     writeFileSync(
       script,
-      'import { $ } from "bun"; await $`bun -e "process.exit(37)"`;'
+      `import { $ } from ${JSON.stringify(join(root, "scripts/helpers/shell.ts"))}; await $\`node -e "process.exit(37)"\`;`
     );
     try {
       run(script, folder);
@@ -117,9 +121,13 @@ describe("native Bun scripts", () => {
       );
       const result = await new Promise<{ code: number | null; output: string }>(
         (resolveResult, reject) => {
-          const child = spawn("bun", [join(root, "scripts/run.ts"), script], {
-            cwd: folder,
-          });
+          const child = spawn(
+            process.execPath,
+            [join(root, "scripts/run.ts"), script],
+            {
+              cwd: folder,
+            }
+          );
           let output = "";
           const timeout = setTimeout(() => {
             child.kill("SIGKILL");

@@ -1,8 +1,8 @@
-#!/usr/bin/env -S bun
+#!/usr/bin/env node
 
 import { existsSync } from "fs";
-import { $ } from "bun";
 
+import { $ } from "./helpers/shell.ts";
 import { loadEnv } from "./helpers/env.ts";
 
 process.env.NODE_ENV = "test";
@@ -20,9 +20,9 @@ await loadEnv();
 console.log("🧪 Running all tests...");
 
 console.log("📋 Running unit tests with Vitest...");
-await $`bun run test:vitest`;
+await $`pnpm run test:vitest`;
 
 console.log("🎭 Running end-to-end tests...");
-await $`bun run test:e2e`;
+await $`pnpm run test:e2e`;
 
 console.log("✅ All tests completed successfully!");
