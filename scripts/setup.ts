@@ -1,9 +1,9 @@
-#!/usr/bin/env -S bun
+#!/usr/bin/env node
 
 import { readFile, writeFile } from "node:fs/promises";
 import { randomBytes } from "node:crypto";
-import { $ } from "bun";
 
+import { $ } from "./helpers/shell.ts";
 import { question } from "./helpers/question.ts";
 
 const TEMPLATE_NAME = "tanstack-start-template";
@@ -94,8 +94,8 @@ console.log("✅ Environment files configured");
 
 // Install dependencies
 console.log("\n📦 Installing dependencies...");
-await $`bun install --frozen-lockfile`;
-await $`bun run playwright install chromium`;
+await $`pnpm install --frozen-lockfile`;
+await $`pnpm exec playwright install chromium`;
 
 // Apply database schema
 console.log("\n🗄️  Setting up databases...");
@@ -106,10 +106,10 @@ console.log(`Creating test database: ${test_db_name}`);
 await $`PGPASSWORD=${db_password} createdb --host=${db_host} --port=${db_port} --username=${db_user} ${test_db_name}`;
 
 console.log("Applying migrations to development database...");
-await $`DATABASE_URL=${dev_db_url} bun run drizzle-kit migrate`;
+await $`DATABASE_URL=${dev_db_url} pnpm exec drizzle-kit migrate`;
 
 console.log("Applying migrations to test database...");
-await $`DATABASE_URL=${test_db_url} bun run drizzle-kit migrate`;
+await $`DATABASE_URL=${test_db_url} pnpm exec drizzle-kit migrate`;
 
 console.log(`\n🎉 Setup complete! Your project '${app_name}' is ready to go:`);
 console.log("   ✅ Dependencies installed");

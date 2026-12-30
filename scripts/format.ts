@@ -1,4 +1,4 @@
-import { $ } from "bun";
+import { $ } from "./helpers/shell.ts";
 
 const DEFAULT_PATHS = [
   "src",
@@ -18,4 +18,4 @@ const paths = hasPath ? [] : DEFAULT_PATHS;
 const allArgs = [...paths, ...args].filter(Boolean);
 console.log(`> oxfmt ${allArgs.join(" ")}`);
 
-await $`bun run oxfmt ${allArgs}`;
+await $`pnpm exec oxfmt ${allArgs}`;

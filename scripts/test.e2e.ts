@@ -1,8 +1,8 @@
-#!/usr/bin/env -S bun
+#!/usr/bin/env node
 
 import { existsSync } from "fs";
-import { $ } from "bun";
 
+import { $ } from "./helpers/shell.ts";
 import { loadEnv } from "./helpers/env.ts";
 
 process.env.NODE_ENV = "test";
@@ -24,5 +24,5 @@ const filteredArgs = args.filter(arg => arg !== "--ui");
 const playwrightArgs = [useUI ? "--ui" : "", ...filteredArgs].filter(Boolean);
 console.log(`> playwright test ${playwrightArgs.join(" ")}`);
 
-await $`bun run test:e2e:setup`;
-await $`bun run playwright test ${playwrightArgs}`;
+await $`pnpm run test:e2e:setup`;
+await $`pnpm exec playwright test ${playwrightArgs}`;

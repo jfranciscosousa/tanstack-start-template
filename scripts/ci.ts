@@ -1,4 +1,4 @@
-import { $ } from "bun";
+import { $ } from "./helpers/shell.ts";
 
 process.env.NODE_ENV = "test";
 process.env.APP_ENV ??= "test";
@@ -6,19 +6,19 @@ process.env.APP_ENV ??= "test";
 console.log("🤖 Running CI pipeline...");
 
 console.log("🔍 Running lint and formatting checks...");
-await $`bun run lint`;
-await $`bun run format --check`;
+await $`pnpm run lint`;
+await $`pnpm run format --check`;
 
 console.log("🔍 Running type checks...");
-await $`bun run ts-check`;
+await $`pnpm run ts-check`;
 
 console.log("🔨 Building the application...");
-await $`bun run build`;
+await $`pnpm run build`;
 
 console.log("🎭 Installing Playwright browsers...");
-await $`bun run playwright install chromium`;
+await $`pnpm exec playwright install chromium`;
 
 console.log("🧪 Running all tests...");
-await $`bun run test`;
+await $`pnpm run test`;
 
 console.log("✅ CI pipeline completed successfully!");

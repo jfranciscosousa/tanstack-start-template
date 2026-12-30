@@ -1,4 +1,4 @@
-import { $ } from "bun";
+import { $ } from "./helpers/shell.ts";
 
 console.log("🧹 Cleaning build artifacts and cache files...");
 

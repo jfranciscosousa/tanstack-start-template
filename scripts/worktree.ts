@@ -1,17 +1,16 @@
+import { $ as capture } from "zx";
 import postgres from "postgres";
 import path from "node:path";
 import fs from "node:fs";
-import { $ } from "bun";
 
+import { $ } from "./helpers/shell.ts";
 import { question } from "./helpers/question.ts";
 
 const DEFAULT_PORT = 3000;
 
 const [subcommand, ...args] = process.argv.slice(2);
 
-const repoRoot = (await $`git rev-parse --show-toplevel`).stdout
-  .toString()
-  .trim();
+const repoRoot = (await capture`git rev-parse --show-toplevel`).stdout.trim();
 const repoName = path.basename(repoRoot);
 const worktreesRoot = path.resolve(repoRoot, "..", "worktrees", repoName);
 
@@ -25,8 +24,8 @@ interface WorktreeInfo {
 }
 
 async function listWorktrees(): Promise<WorktreeInfo[]> {
-  const { stdout } = await $`git worktree list --porcelain`.quiet();
-  const blocks = stdout.toString().split("\n\n").filter(Boolean);
+  const { stdout } = await capture`git worktree list --porcelain`;
+  const blocks = stdout.split("\n\n").filter(Boolean);
 
   return blocks.map((block, index) => {
     const lines = block.split("\n");
@@ -143,12 +142,12 @@ async function cmdList() {
   }
   if (missingWorktreeCount > 0) {
     console.log(
-      `Run \`bun run worktree cleanup\` to prune ${missingWorktreeCount} stale Git worktree record(s).`
+      `Run \`pnpm run worktree cleanup\` to prune ${missingWorktreeCount} stale Git worktree record(s).`
     );
   }
   if (configurationIssueCount > 0) {
     console.log(
-      "Run `bun run worktree setup` from each affected non-main worktree to provision its .env, database, and port."
+      "Run `pnpm run worktree setup` from each affected non-main worktree to provision its .env, database, and port."
     );
   }
 }
@@ -172,7 +171,7 @@ async function fetchExistingDbs(
 
 async function cmdCreate(name: string) {
   if (!name) {
-    console.error("❌ Usage: bun run worktree create <name>");
+    console.error("❌ Usage: pnpm run worktree create <name>");
     process.exit(1);
   }
   if (!/^[a-z0-9][a-z0-9-]*$/.test(name)) {
@@ -192,7 +191,7 @@ async function cmdCreate(name: string) {
   const mainEnv = readEnv(path.join(mainWorktree?.path ?? repoRoot, ".env"));
   if (!mainEnv.DATABASE_URL) {
     console.error(
-      "❌ Main .env has no DATABASE_URL. Run `bun run setup` first."
+      "❌ Main .env has no DATABASE_URL. Run `pnpm run setup` first."
     );
     process.exit(1);
   }
@@ -230,7 +229,7 @@ async function cmdCreate(name: string) {
   });
 
   console.log(`\n✅ Worktree '${name}' ready`);
-  console.log(`   cd ${worktreePath} && bun run dev`);
+  console.log(`   cd ${worktreePath} && pnpm run dev`);
 }
 
 async function cmdSetup() {
@@ -241,7 +240,7 @@ async function cmdSetup() {
 
   if (!current || current.isMain) {
     console.error(
-      "❌ Run `bun run worktree setup` from a non-main Git worktree"
+      "❌ Run `pnpm run worktree setup` from a non-main Git worktree"
     );
     process.exit(1);
   }
@@ -251,7 +250,7 @@ async function cmdSetup() {
   const mainEnv = readEnv(path.join(mainPath, ".env"));
   if (!mainEnv.DATABASE_URL) {
     console.error(
-      "❌ Main worktree .env has no DATABASE_URL. Run `bun run setup` first."
+      "❌ Main worktree .env has no DATABASE_URL. Run `pnpm run setup` first."
     );
     process.exit(1);
   }
@@ -284,7 +283,7 @@ async function cmdSetup() {
   });
 
   console.log(`\n✅ Worktree '${current.name}' ready`);
-  console.log(`   bun run dev`);
+  console.log(`   pnpm run dev`);
 }
 
 async function provisionWorktree({
@@ -322,7 +321,7 @@ async function provisionWorktree({
 
 async function cmdDelete(name: string) {
   if (!name) {
-    console.error("❌ Usage: bun run worktree delete <name>");
+    console.error("❌ Usage: pnpm run worktree delete <name>");
     process.exit(1);
   }
 
@@ -495,7 +494,7 @@ async function dropDatabase(url: string, dbName: string) {
 }
 
 async function installDependencies(worktreePath: string) {
-  await $`cd ${worktreePath} && bun install --frozen-lockfile`;
+  await $({ cwd: worktreePath })`pnpm install --frozen-lockfile`;
 }
 
 function writeWorktreeEnv({
@@ -562,7 +561,7 @@ switch (subcommand) {
   default:
     console.error(`Unknown subcommand: ${subcommand}`);
     console.error(
-      `Usage: bun run worktree [list|create <name>|setup|delete <name>|cleanup]`
+      `Usage: pnpm run worktree [list|create <name>|setup|delete <name>|cleanup]`
     );
     process.exit(1);
 }

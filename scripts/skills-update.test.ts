@@ -16,8 +16,8 @@ const mocks = vi.hoisted(() => ({
   >(),
 }));
 
-// oxlint-disable-next-line id-length -- Bun exports the shell under this name.
-vi.mock("bun", () => ({ $: mocks.run }));
+// oxlint-disable-next-line id-length -- The shell helper exports this name.
+vi.mock("./helpers/shell.ts", () => ({ $: mocks.run }));
 
 vi.mock("node:fs/promises", () => ({ ...mocks, default: mocks }));
 
@@ -35,7 +35,7 @@ describe("skills:update", () => {
     mocks.readFile.mockImplementation(async (path: string) => {
       if (path === "skills-lock.json") return JSON.stringify(lock);
       if (path.endsWith("SKILL.md")) return `Use ${legacyRunner} tool`;
-      if (path.endsWith("SKILL.MD")) return "Use pnpm dlx security-tool";
+      if (path.endsWith("SKILL.MD")) return "Use bunx security-tool";
       return "Keep this guidance";
     });
     mocks.readdir.mockResolvedValue([
@@ -59,13 +59,13 @@ describe("skills:update", () => {
 
     for (const [command] of mocks.run.mock.calls) {
       expect(command.join("")).toBe(
-        "bunx skills add  --skill  --agent universal --yes"
+        "pnpm dlx skills add  --skill  --agent universal --yes"
       );
     }
 
     expect(mocks.writeFile.mock.calls).toStrictEqual([
-      [".agents/skills/auth/SKILL.md", "Use bunx tool"],
-      [".agents/skills/security/SKILL.MD", "Use bunx security-tool"],
+      [".agents/skills/auth/SKILL.md", "Use pnpm dlx tool"],
+      [".agents/skills/security/SKILL.MD", "Use pnpm dlx security-tool"],
     ]);
     expect(mocks.readFile).not.toHaveBeenCalledWith(
       ".agents/skills/auth/logo.png",

@@ -5,7 +5,7 @@
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "target": "ES2022",
-    "types": ["node", "bun", "vite/client"],
+    "types": ["node", "vite/client"],
     "paths": { "~/*": ["../src/*"] },
     "skipLibCheck": true,
     "esModuleInterop": true,

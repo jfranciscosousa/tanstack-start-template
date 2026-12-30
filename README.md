@@ -17,25 +17,21 @@ A modern full-stack React application template built with TanStack Start, featur
 - **Styling**: Tailwind CSS 4 + Base UI + shadcn components
 - **Testing**: Vitest 4 + React Testing Library + Playwright
 - **Build Tool**: Vite 7
-- **Runtime and Package Manager**: Bun canary
+- **Runtime**: Node.js 26, which runs the TypeScript scripts directly
+- **Package Manager**: pnpm 12
 
 ## Quick Start
 
 ### Prerequisites
 
-- Bun canary (install with `mise install` or `bun upgrade --canary`)
-- Node.js (for tools that require Node)
+- Node.js and pnpm (run `mise install` to get the versions in `mise.toml`)
 - PostgreSQL (for database)
 
-Dependencies use Bun’s isolated global store. Worktree setup installs from the
-lockfile instead of copying `node_modules`. Nitro stays local because its dev
-worker requires project-local dependency resolution.
+pnpm links dependencies from its shared store. The install settings, such as the
+one-day release age and `trustPolicy: no-downgrade`, are in `pnpm-workspace.yaml`.
 
-Canary updates can contain breaking changes. CI installs the latest canary.
-`bun run ts-check` generates environment types, then runs `bun check`.
-TypeScript stays installed for editor support. Vitest and Playwright stay unchanged.
-Bun preserves the one-day release age and trusted build packages. It does not
-preserve pnpm's `trustPolicy: no-downgrade` setting.
+`pnpm run ts-check` generates environment types, then runs `tsrs`.
+TypeScript stays installed for editor support.
 
 ### Installation
 
@@ -45,11 +41,11 @@ git clone <your-repo-url>
 cd tanstack-start-template
 
 # Install dependencies, then configure the app and databases
-bun install --frozen-lockfile
-bun run setup
+pnpm install --frozen-lockfile
+pnpm run setup
 
 # Start development server
-bun run dev
+pnpm run dev
 ```
 
 Visit [http://localhost:3000](http://localhost:3000) to see your application.
@@ -59,35 +55,35 @@ Visit [http://localhost:3000](http://localhost:3000) to see your application.
 ### Development
 
 ```bash
-bun run dev          # Start development server
-bun run build        # Build for production
-bun run start        # Start production server
-bun run setup        # Initial project setup
+pnpm run dev          # Start development server
+pnpm run build        # Build for production
+pnpm run start        # Start production server
+pnpm run setup        # Initial project setup
 ```
 
-For a worktree created by an editor or another tool, run `bun run worktree setup` from
+For a worktree created by an editor or another tool, run `pnpm run worktree setup` from
 inside that worktree. It provisions a separate database, port, environment, and
 dependencies without creating another Git worktree. To create and provision one
-from the main checkout, use `bun run worktree create <name>`.
+from the main checkout, use `pnpm run worktree create <name>`.
 
 ### Testing
 
 ```bash
-bun run test               # Run all tests (unit + e2e)
-bun run test:vitest        # Run unit tests with Vitest
-bun run test:vitest --watch  # Run unit tests in watch mode
-bun run test:e2e           # Run e2e tests with Playwright
-bun run test:e2e --ui      # Run e2e tests with Playwright UI
+pnpm run test               # Run all tests (unit + e2e)
+pnpm run test:vitest        # Run unit tests with Vitest
+pnpm run test:vitest --watch  # Run unit tests in watch mode
+pnpm run test:e2e           # Run e2e tests with Playwright
+pnpm run test:e2e --ui      # Run e2e tests with Playwright UI
 ```
 
 ### Code Quality
 
 ```bash
-bun run lint         # Run linter
-bun run lint --fix   # Run linter with auto-fix
-bun run format       # Format code
-bun run format --check  # Check formatting without writing
-bun run ts-check     # Run Bun type checking
+pnpm run lint         # Run linter
+pnpm run lint --fix   # Run linter with auto-fix
+pnpm run format       # Format code
+pnpm run format --check  # Check formatting without writing
+pnpm run ts-check     # Run type checking
 ```
 
 ## Project Structure
@@ -114,7 +110,7 @@ scripts/           # Development, test, and build scripts (.ts files)
 
 ## Environment Variables
 
-The setup script (`bun run setup`) will help you configure your environment automatically. It sets up two files, `.env` and `.env.test` that are used for development and testing environments.
+The setup script (`pnpm run setup`) will help you configure your environment automatically. It sets up two files, `.env` and `.env.test` that are used for development and testing environments.
 
 It will also help you rename the app to suit your needs.
 
@@ -123,10 +119,10 @@ It will also help you rename the app to suit your needs.
 The application uses PostgreSQL with Drizzle ORM. The schema is defined in `src/server/db/schema.ts`. Use the `db` script to manage migrations:
 
 ```bash
-bun run db generate    # Generate migration files from schema changes
-bun run db migrate     # Apply pending migrations
-bun run db studio      # Open Drizzle Studio database browser
-bun run db:reset --force-reset <database-name> # Reset a local, non-production DB
+pnpm run db generate    # Generate migration files from schema changes
+pnpm run db migrate     # Apply pending migrations
+pnpm run db studio      # Open Drizzle Studio database browser
+pnpm run db:reset --force-reset <database-name> # Reset a local, non-production DB
 # Remote DBs also require --allow-remote-reset and interactive verification
 ```
 
